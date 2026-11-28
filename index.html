@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Feedback</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --positive: #16a34a;
+      --positive-hover: #15803d;
+      --positive-soft: rgba(22, 163, 74, 0.14);
+      --negative: #dc2626;
+      --negative-hover: #b91c1c;
+      --negative-soft: rgba(220, 38, 38, 0.14);
+      --input-bg: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .type-btn {
+      appearance: none;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .type-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-positive {
+      background-color: var(--positive);
+    }
+
+    .btn-positive:hover {
+      background-color: var(--positive-hover);
+    }
+
+    .btn-positive.active {
+      border-color: #86efac;
+      box-shadow: 0 0 0 4px var(--positive-soft);
+    }
+
+    .btn-negative {
+      background-color: var(--negative);
+    }
+
+    .btn-negative:hover {
+      background-color: var(--negative-hover);
+    }
+
+    .btn-negative.active {
+      border-color: #fca5a5;
+      box-shadow: 0 0 0 4px var(--negative-soft);
+    }
+
+    .feedback-form {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-form.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.positive {
+      background: var(--positive-soft);
+      color: #4ade80;
+    }
+
+    .badge.negative {
+      background: var(--negative-soft);
+      color: #f87171;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    textarea:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn.positive {
+      background-color: var(--positive);
+    }
+
+    .submit-btn.positive:hover:not(:disabled) {
+      background-color: var(--positive-hover);
+    }
+
+    .submit-btn.negative {
+      background-color: var(--negative);
+    }
+
+    .submit-btn.negative:hover:not(:disabled) {
+      background-color: var(--negative-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .submit-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .status-message {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .status-message.success {
+      display: block;
+      background: var(--positive-soft);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+    }
+
+    .status-message.error {
+      display: block;
+      background: var(--negative-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Student Feedback</h1>
+      <p>Select a comment type below to share your feedback.</p>
+    </header>
+
+    <div class="button-group">
+      <button type="button" id="positiveBtn" class="type-btn btn-positive">
+        Positive Comment
+      </button>
+      <button type="button" id="negativeBtn" class="type-btn btn-negative">
+        Negative Comment
+      </button>
+    </div>
+
+    <form id="feedbackForm" class="feedback-form" novalidate>
+      <label for="commentInput" class="form-label">
+        <span>Your Comment</span>
+        <span id="typeBadge" class="badge"></span>
+      </label>
+
+      <textarea
+        id="commentInput"
+        name="comment"
+        placeholder="Write your comment here..."
+        required
+      ></textarea>
+
+      <button type="submit" id="submitBtn" class="submit-btn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="submitBtnText">Submit</span>
+      </button>
+    </form>
+
+    <div id="statusMessage" class="status-message" role="alert" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwE5r9fV7TK4SkAn52U6WSLbHNV2ujZLjaO8O9Vwn-bNFiHlayf-ZE8aNlH1_eCNlC-/exec";
+
+    const positiveBtn = document.getElementById("positiveBtn");
+    const negativeBtn = document.getElementById("negativeBtn");
+    const feedbackForm = document.getElementById("feedbackForm");
+    const commentInput = document.getElementById("commentInput");
+    const typeBadge = document.getElementById("typeBadge");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitBtnText = document.getElementById("submitBtnText");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let selectedType = null;
+    let isSubmitting = false;
+
+    function selectType(type) {
+      if (isSubmitting) return;
+
+      selectedType = type;
+      clearStatus();
+
+      positiveBtn.classList.toggle("active", type === "Positive");
+      negativeBtn.classList.toggle("active", type === "Negative");
+
+      typeBadge.textContent = type;
+      typeBadge.className = "badge " + (type === "Positive" ? "positive" : "negative");
+
+      submitBtn.className = "submit-btn " + (type === "Positive" ? "positive" : "negative");
+      commentInput.placeholder =
+        type === "Positive"
+          ? "Write your positive comment here..."
+          : "Write your negative comment here...";
+
+      feedbackForm.classList.add("visible");
+      commentInput.focus();
+    }
+
+    function showStatus(message, isSuccess) {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message " + (isSuccess ? "success" : "error");
+    }
+
+    function clearStatus() {
+      statusMessage.textContent = "";
+      statusMessage.className = "status-message";
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      submitBtn.disabled = loading;
+      positiveBtn.disabled = loading;
+      negativeBtn.disabled = loading;
+      commentInput.disabled = loading;
+      submitBtn.classList.toggle("loading", loading);
+      submitBtnText.textContent = loading ? "Submitting..." : "Submit";
+    }
+
+    positiveBtn.addEventListener("click", () => selectType("Positive"));
+    negativeBtn.addEventListener("click", () => selectType("Negative"));
+
+    feedbackForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      if (!selectedType) {
+        showStatus("Please select Positive Comment or Negative Comment first.", false);
+        return;
+      }
+
+      const comment = commentInput.value.trim();
+      if (!comment) {
+        showStatus("Please write a comment before submitting.", false);
+        commentInput.focus();
+        return;
+      }
+
+      clearStatus();
+      setLoading(true);
+
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            commentType: selectedType,
+            comment: comment
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Server returned status " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (result && result.success === true) {
+          commentInput.value = "";
+          showStatus("Thank you! Your feedback has been submitted successfully.", true);
+        } else {
+          throw new Error((result && result.error) || "Submission failed. Please try again.");
+        }
+      } catch (error) {
+        showStatus("Failed to submit feedback. Please check your connection and try again.", false);
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
