@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Feedback</title>
+  <title>آراء وملاحظات الطلاب</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -12,11 +12,13 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --positive: #16a34a;
-      --positive-hover: #15803d;
       --positive-soft: rgba(22, 163, 74, 0.14);
       --negative: #dc2626;
-      --negative-hover: #b91c1c;
       --negative-soft: rgba(220, 38, 38, 0.14);
+      --improve: #2563eb;
+      --improve-soft: rgba(37, 99, 235, 0.16);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
       --input-bg: #0f172a;
     }
 
@@ -27,19 +29,19 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px 16px;
     }
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 640px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -53,127 +55,71 @@
     }
 
     .header h1 {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .header p {
       color: var(--muted);
       font-size: 0.95rem;
-    }
-
-    .button-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .type-btn {
-      appearance: none;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .type-btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-positive {
-      background-color: var(--positive);
-    }
-
-    .btn-positive:hover {
-      background-color: var(--positive-hover);
-    }
-
-    .btn-positive.active {
-      border-color: #86efac;
-      box-shadow: 0 0 0 4px var(--positive-soft);
-    }
-
-    .btn-negative {
-      background-color: var(--negative);
-    }
-
-    .btn-negative:hover {
-      background-color: var(--negative-hover);
-    }
-
-    .btn-negative.active {
-      border-color: #fca5a5;
-      box-shadow: 0 0 0 4px var(--negative-soft);
+      line-height: 1.6;
     }
 
     .feedback-form {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .feedback-form.visible {
       display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .form-label {
-      font-size: 0.95rem;
-      font-weight: 600;
+    .field-label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      font-weight: 600;
     }
 
     .badge {
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .badge.positive {
+    .badge-positive {
       background: var(--positive-soft);
       color: #4ade80;
     }
 
-    .badge.negative {
+    .badge-negative {
       background: var(--negative-soft);
       color: #f87171;
     }
 
+    .badge-improve {
+      background: var(--improve-soft);
+      color: #60a5fa;
+    }
+
     textarea {
       width: 100%;
-      min-height: 150px;
+      min-height: 110px;
       resize: vertical;
       background: var(--input-bg);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-family: inherit;
-      font-size: 1rem;
-      line-height: 1.55;
+      font-size: 0.98rem;
+      line-height: 1.6;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -182,41 +128,46 @@
       color: #64748b;
     }
 
-    textarea:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    textarea.positive-input:focus {
+      border-color: var(--positive);
+      box-shadow: 0 0 0 3px var(--positive-soft);
+    }
+
+    textarea.negative-input:focus {
+      border-color: var(--negative);
+      box-shadow: 0 0 0 3px var(--negative-soft);
+    }
+
+    textarea.improve-input:focus {
+      border-color: var(--improve);
+      box-shadow: 0 0 0 3px var(--improve-soft);
     }
 
     .submit-btn {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 14px 20px;
-      font-size: 1rem;
-      font-weight: 600;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: #ffffff;
+      background-color: var(--primary);
       cursor: pointer;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
+      transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      margin-top: 4px;
     }
 
-    .submit-btn.positive {
-      background-color: var(--positive);
+    .submit-btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
     }
 
-    .submit-btn.positive:hover:not(:disabled) {
-      background-color: var(--positive-hover);
-    }
-
-    .submit-btn.negative {
-      background-color: var(--negative);
-    }
-
-    .submit-btn.negative:hover:not(:disabled) {
-      background-color: var(--negative-hover);
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
     }
 
     .submit-btn:disabled {
@@ -225,8 +176,8 @@
     }
 
     .spinner {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border: 2.5px solid rgba(255, 255, 255, 0.35);
       border-top-color: #ffffff;
       border-radius: 50%;
@@ -248,8 +199,8 @@
       display: none;
       padding: 13px 16px;
       border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: 600;
       text-align: center;
       margin-top: 18px;
     }
@@ -273,8 +224,8 @@
         padding: 24px 18px;
       }
 
-      .button-group {
-        grid-template-columns: 1fr;
+      .header h1 {
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -282,35 +233,50 @@
 <body>
   <main class="container">
     <header class="header">
-      <h1>Student Feedback</h1>
-      <p>Select a comment type below to share your feedback.</p>
+      <h1>آراء وملاحظات الطلاب</h1>
+      <p>يمكنك كتابة رأيك الإيجابي أو السلبي أو أي مقترح للتحسين في الفترة القادمة (يكفي ملء خانة واحدة على الأقل).</p>
     </header>
 
-    <div class="button-group">
-      <button type="button" id="positiveBtn" class="type-btn btn-positive">
-        Positive Comment
-      </button>
-      <button type="button" id="negativeBtn" class="type-btn btn-negative">
-        Negative Comment
-      </button>
-    </div>
-
     <form id="feedbackForm" class="feedback-form" novalidate>
-      <label for="commentInput" class="form-label">
-        <span>Your Comment</span>
-        <span id="typeBadge" class="badge"></span>
-      </label>
+      <div class="field-group">
+        <label for="positiveInput" class="field-label">
+          <span>تعليق إيجابي</span>
+          <span class="badge badge-positive">اختياري</span>
+        </label>
+        <textarea
+          id="positiveInput"
+          class="positive-input"
+          placeholder="اكتب ما أعجبك أو النقاط الإيجابية هنا..."
+        ></textarea>
+      </div>
 
-      <textarea
-        id="commentInput"
-        name="comment"
-        placeholder="Write your comment here..."
-        required
-      ></textarea>
+      <div class="field-group">
+        <label for="negativeInput" class="field-label">
+          <span>تعليق سلبي</span>
+          <span class="badge badge-negative">اختياري</span>
+        </label>
+        <textarea
+          id="negativeInput"
+          class="negative-input"
+          placeholder="اكتب أي ملاحظات سلبية أو مشكلات واجهتك هنا..."
+        ></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="improvementInput" class="field-label">
+          <span>تعديلات أو تحسينات مقترحة للفترة القادمة</span>
+          <span class="badge badge-improve">اختياري</span>
+        </label>
+        <textarea
+          id="improvementInput"
+          class="improve-input"
+          placeholder="اكتب أي تعديل أو تحسين تقترحه للفترة الجاية..."
+        ></textarea>
+      </div>
 
       <button type="submit" id="submitBtn" class="submit-btn">
         <span class="spinner" aria-hidden="true"></span>
-        <span id="submitBtnText">Submit</span>
+        <span id="submitBtnText">إرسال الملاحظات</span>
       </button>
     </form>
 
@@ -320,39 +286,15 @@
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwE5r9fV7TK4SkAn52U6WSLbHNV2ujZLjaO8O9Vwn-bNFiHlayf-ZE8aNlH1_eCNlC-/exec";
 
-    const positiveBtn = document.getElementById("positiveBtn");
-    const negativeBtn = document.getElementById("negativeBtn");
     const feedbackForm = document.getElementById("feedbackForm");
-    const commentInput = document.getElementById("commentInput");
-    const typeBadge = document.getElementById("typeBadge");
+    const positiveInput = document.getElementById("positiveInput");
+    const negativeInput = document.getElementById("negativeInput");
+    const improvementInput = document.getElementById("improvementInput");
     const submitBtn = document.getElementById("submitBtn");
     const submitBtnText = document.getElementById("submitBtnText");
     const statusMessage = document.getElementById("statusMessage");
 
-    let selectedType = null;
     let isSubmitting = false;
-
-    function selectType(type) {
-      if (isSubmitting) return;
-
-      selectedType = type;
-      clearStatus();
-
-      positiveBtn.classList.toggle("active", type === "Positive");
-      negativeBtn.classList.toggle("active", type === "Negative");
-
-      typeBadge.textContent = type;
-      typeBadge.className = "badge " + (type === "Positive" ? "positive" : "negative");
-
-      submitBtn.className = "submit-btn " + (type === "Positive" ? "positive" : "negative");
-      commentInput.placeholder =
-        type === "Positive"
-          ? "Write your positive comment here..."
-          : "Write your negative comment here...";
-
-      feedbackForm.classList.add("visible");
-      commentInput.focus();
-    }
 
     function showStatus(message, isSuccess) {
       statusMessage.textContent = message;
@@ -367,29 +309,24 @@
     function setLoading(loading) {
       isSubmitting = loading;
       submitBtn.disabled = loading;
-      positiveBtn.disabled = loading;
-      negativeBtn.disabled = loading;
-      commentInput.disabled = loading;
+      positiveInput.disabled = loading;
+      negativeInput.disabled = loading;
+      improvementInput.disabled = loading;
       submitBtn.classList.toggle("loading", loading);
-      submitBtnText.textContent = loading ? "Submitting..." : "Submit";
+      submitBtnText.textContent = loading ? "جاري الإرسال..." : "إرسال الملاحظات";
     }
-
-    positiveBtn.addEventListener("click", () => selectType("Positive"));
-    negativeBtn.addEventListener("click", () => selectType("Negative"));
 
     feedbackForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (isSubmitting) return;
 
-      if (!selectedType) {
-        showStatus("Please select Positive Comment or Negative Comment first.", false);
-        return;
-      }
+      const positive = positiveInput.value.trim();
+      const negative = negativeInput.value.trim();
+      const improvement = improvementInput.value.trim();
 
-      const comment = commentInput.value.trim();
-      if (!comment) {
-        showStatus("Please write a comment before submitting.", false);
-        commentInput.focus();
+      if (!positive && !negative && !improvement) {
+        showStatus("يرجى كتابة تعليق واحد على الأقل قبل الإرسال.", false);
+        positiveInput.focus();
         return;
       }
 
@@ -403,8 +340,9 @@
             "Content-Type": "text/plain;charset=utf-8"
           },
           body: JSON.stringify({
-            commentType: selectedType,
-            comment: comment
+            positive: positive,
+            negative: negative,
+            improvement: improvement
           })
         });
 
@@ -415,13 +353,385 @@
         const result = await response.json();
 
         if (result && result.success === true) {
-          commentInput.value = "";
-          showStatus("Thank you! Your feedback has been submitted successfully.", true);
+          positiveInput.value = "";
+          negativeInput.value = "";
+          improvementInput.value = "";
+          showStatus("شكرًا لك! تم إرسال ملاحظاتك بنجاح.", true);
         } else {
-          throw new Error((result && result.error) || "Submission failed. Please try again.");
+          throw new Error((result && result.error) || "فشل الإرسال، يرجى المحاولة مرة أخرى.");
         }
       } catch (error) {
-        showStatus("Failed to submit feedback. Please check your connection and try again.", false);
+        showStatus("تعذر إرسال الملاحظات. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.", false);
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آراء وملاحظات الطلاب</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --positive: #16a34a;
+      --positive-soft: rgba(22, 163, 74, 0.14);
+      --negative: #dc2626;
+      --negative-soft: rgba(220, 38, 38, 0.14);
+      --improve: #2563eb;
+      --improve-soft: rgba(37, 99, 235, 0.16);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --input-bg: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-positive {
+      background: var(--positive-soft);
+      color: #4ade80;
+    }
+
+    .badge-negative {
+      background: var(--negative-soft);
+      color: #f87171;
+    }
+
+    .badge-improve {
+      background: var(--improve-soft);
+      color: #60a5fa;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    textarea.positive-input:focus {
+      border-color: var(--positive);
+      box-shadow: 0 0 0 3px var(--positive-soft);
+    }
+
+    textarea.negative-input:focus {
+      border-color: var(--negative);
+      box-shadow: 0 0 0 3px var(--negative-soft);
+    }
+
+    textarea.improve-input:focus {
+      border-color: var(--improve);
+      box-shadow: 0 0 0 3px var(--improve-soft);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--primary);
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .submit-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .status-message {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .status-message.success {
+      display: block;
+      background: var(--positive-soft);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+    }
+
+    .status-message.error {
+      display: block;
+      background: var(--negative-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .header h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>آراء وملاحظات الطلاب</h1>
+      <p>يمكنك كتابة رأيك الإيجابي أو السلبي أو أي مقترح للتحسين في الفترة القادمة (يكفي ملء خانة واحدة على الأقل).</p>
+    </header>
+
+    <form id="feedbackForm" class="feedback-form" novalidate>
+      <div class="field-group">
+        <label for="positiveInput" class="field-label">
+          <span>تعليق إيجابي</span>
+          <span class="badge badge-positive">اختياري</span>
+        </label>
+        <textarea
+          id="positiveInput"
+          class="positive-input"
+          placeholder="اكتب ما أعجبك أو النقاط الإيجابية هنا..."
+        ></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="negativeInput" class="field-label">
+          <span>تعليق سلبي</span>
+          <span class="badge badge-negative">اختياري</span>
+        </label>
+        <textarea
+          id="negativeInput"
+          class="negative-input"
+          placeholder="اكتب أي ملاحظات سلبية أو مشكلات واجهتك هنا..."
+        ></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="improvementInput" class="field-label">
+          <span>تعديلات أو تحسينات مقترحة للفترة القادمة</span>
+          <span class="badge badge-improve">اختياري</span>
+        </label>
+        <textarea
+          id="improvementInput"
+          class="improve-input"
+          placeholder="اكتب أي تعديل أو تحسين تقترحه للفترة الجاية..."
+        ></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="submitBtnText">إرسال الملاحظات</span>
+      </button>
+    </form>
+
+    <div id="statusMessage" class="status-message" role="alert" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwE5r9fV7TK4SkAn52U6WSLbHNV2ujZLjaO8O9Vwn-bNFiHlayf-ZE8aNlH1_eCNlC-/exec";
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const positiveInput = document.getElementById("positiveInput");
+    const negativeInput = document.getElementById("negativeInput");
+    const improvementInput = document.getElementById("improvementInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitBtnText = document.getElementById("submitBtnText");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let isSubmitting = false;
+
+    function showStatus(message, isSuccess) {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message " + (isSuccess ? "success" : "error");
+    }
+
+    function clearStatus() {
+      statusMessage.textContent = "";
+      statusMessage.className = "status-message";
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      submitBtn.disabled = loading;
+      positiveInput.disabled = loading;
+      negativeInput.disabled = loading;
+      improvementInput.disabled = loading;
+      submitBtn.classList.toggle("loading", loading);
+      submitBtnText.textContent = loading ? "جاري الإرسال..." : "إرسال الملاحظات";
+    }
+
+    feedbackForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      const positive = positiveInput.value.trim();
+      const negative = negativeInput.value.trim();
+      const improvement = improvementInput.value.trim();
+
+      if (!positive && !negative && !improvement) {
+        showStatus("يرجى كتابة تعليق واحد على الأقل قبل الإرسال.", false);
+        positiveInput.focus();
+        return;
+      }
+
+      clearStatus();
+      setLoading(true);
+
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            positive: positive,
+            negative: negative,
+            improvement: improvement
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Server returned status " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (result && result.success === true) {
+          positiveInput.value = "";
+          negativeInput.value = "";
+          improvementInput.value = "";
+          showStatus("شكرًا لك! تم إرسال ملاحظاتك بنجاح.", true);
+        } else {
+          throw new Error((result && result.error) || "فشل الإرسال، يرجى المحاولة مرة أخرى.");
+        }
+      } catch (error) {
+        showStatus("تعذر إرسال الملاحظات. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.", false);
       } finally {
         setLoading(false);
       }
